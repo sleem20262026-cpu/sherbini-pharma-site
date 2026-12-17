@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الشربيني فارما</title>
+<meta name="claude:search" content="دليل بحث عربي وإنجليزي في أكثر من 9,000 مستحضر دوائي مسجّل لدى الهيئة العامة للغذاء والدواء السعودية. لكل صنف المادة الفعالة والتركيز والشكل ورقم التسجيل والسعر المسجّل، مع ملخص الاستخدام والجرعة المعتادة للبالغين وأهم التنبيهات. معلومات إرشادية لا تغني عن الصيدلي أو الطبيب.">
+<link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a4f7a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand">
+   <img src="logo.webp" width="52" height="52" alt="شعار الشربيني فارما">
+   <div><b>الشربيني فارما</b><small>دليل الأدوية المسجّلة في المملكة</small></div>
+   <nav class="t"><a href="#about">عن الموقع</a><a href="#sources">مصادر المعلومات</a></nav>
+  </div>
+  <div class="hero">
+   <h1>ابحث عن أي دواء بالعربي أو الإنجليزي</h1>
+   <p>المادة الفعالة، التركيز، الاستخدام، والجرعة المعتادة للبالغين.</p>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="sbox">
+  <label class="sbar" for="q">
+   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="search" autocomplete="off" placeholder="اسم الدواء أو المادة الفعالة… مثال: أدول، paracetamol، ضغط" aria-label="بحث عن دواء">
+   <button id="clr" type="button" hidden>مسح</button>
+  </label>
+ </div>
+ <div class="warn"><b>تنبيه:</b> المعلومات هنا إرشادية للتثقيف فقط ولا تغني عن استشارة الطبيب أو الصيدلي ولا عن نشرة العبوة. هذا موقع مستقل وليس موقعًا رسميًا للهيئة العامة للغذاء والدواء. لا تبدأ دواءً أو توقفه أو تغيّر جرعته بناءً على هذا الموقع.</div>
+
+ <div class="filters">
+  <select id="fForm" aria-label="الشكل الدوائي"><option value="">كل الأشكال</option></select>
+  <select id="fCls" aria-label="الفئة الدوائية"><option value="">كل الفئات</option></select>
+  <span class="count" id="cnt" aria-live="polite"></span>
+ </div>
+ <div id="out" class="list"></div>
+ <button class="more" id="more" hidden>عرض المزيد</button>
+
+ <section class="blk" id="about">
+  <h2>عن الموقع</h2>
+  <p>«الشربيني فارما» دليل بحث سريع في قائمة الأدوية المسجّلة لدى الهيئة العامة للغذاء والدواء بالمملكة العربية السعودية. بيانات كل مستحضر (الاسم، المادة الفعالة، التركيز، الشكل، رقم التسجيل، السعر) مأخوذة من القائمة المنشورة وقت سحبها. أما ملخّص الاستخدام والجرعة والتنبيهات فهو ملخص عام كتبه فريق الموقع لكل <b>مادة فعالة</b> وليس لكل منتج على حدة، ولا يشمل بعض المواد النادرة. أسماء الدواء بالعربية إما رسمية من القائمة أو تقريبية (صوتية) وتحمل علامة تنبيه.</p>
+  <p class="note">الجرعة المعتادة للبالغين تظهر فقط للأشكال التي تؤخذ بالفم، وللأدوية التي تُحدَّد جرعتها بدقة (حقن، علاجات سرطان، مضادات التخثر، الإنسولين…) يُكتب أن الجرعة يحددها الطبيب. ملخصات الاستخدام تحتاج مراجعة صيدلي مرخّص قبل أي اعتماد مهني.</p>
+ </section>
+
+ <section class="blk" id="sources">
+  <h2>مصادر المعلومات</h2>
+  <ul>
+   <li><b>بيانات المستحضرات:</b> قائمة الأدوية المسجّلة لدى <a href="https://www.sfda.gov.sa/en/news/updated-list-sfda-registered-drugs" target="_blank" rel="noopener">الهيئة العامة للغذاء والدواء (SFDA)</a>، وتتضمن الاسم ورقم التسجيل والسعر. تاريخ سحب البيانات: <span id="sd">–</span>.</li>
+   <li><b>مراجع عامة للمعلومات الدوائية التي تتبعها الملخصات:</b>
+    <ul>
+     <li><a href="https://medlineplus.gov/" target="_blank" rel="noopener">MedlinePlus — المكتبة الوطنية الأمريكية للطب</a></li>
+     <li><a href="https://www.nhs.uk/medicines/" target="_blank" rel="noopener">NHS Medicines A–Z — الخدمة الصحية البريطانية</a></li>
+     <li><a href="https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists" target="_blank" rel="noopener">قائمة منظمة الصحة العالمية للأدوية الأساسية</a></li>
+     <li><a href="https://dailymed.nlm.nih.gov/" target="_blank" rel="noopener">DailyMed — نشرات الأدوية المعتمدة</a></li>
+    </ul></li>
+  </ul>
+  <p class="note">المرجع النهائي دائمًا هو نشرة العبوة المعتمدة وتوجيه الطبيب أو الصيدلي.</p>
+ </section>
+</main>
+
+<footer><div class="wrap"><img src="logo.webp" alt=""> الشربيني فارما — موقع مستقل للمعلومات الإرشادية، وليس موقعًا حكوميًا.</div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="dlg" id="dlg"></div></div>
+
+<script src="config.js"></script>
+<script src="app.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+window.SHERBINI_UPDATE_URL="";
