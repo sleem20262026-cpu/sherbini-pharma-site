@@ -75,3 +75,5 @@ footer img{width:34px;height:34px;border-radius:9px;vertical-align:middle;margin
 .dose{background:rgba(18,163,138,.12);border-radius:10px;padding:6px 10px}
 .note{font-size:.84rem;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tgb{display:block;text-align:center;background:#229ed9;color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px;margin:12px 0;font-weight:600}
+@media(max-width:560px){.brand{flex-wrap:wrap}nav.t{width:100%;margin-inline-start:0}}

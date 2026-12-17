@@ -95,9 +95,11 @@ function detail(i){
    if(w)h+='<div class="row"><b>تنبيهات:</b> '+esc(w)+'</div>';
    h+='</div>'});
  }else h+='<div class="card"><div class="row">ملخص الاستخدام لهذه المادة لم يُضف بعد. راجع نشرة العبوة أو اسأل الصيدلي.</div></div>';
- h+='<div class="warn"><b>تنبيه:</b> معلومات إرشادية عامة وليست وصفة طبية. اقرأ نشرة العبوة، واستشر الطبيب أو الصيدلي خصوصًا في الحمل والرضاعة والأطفال وأمراض الكلى والكبد، أو عند تناول أدوية أخرى.</div>';
+ h+=tgLink();h+='<div class="warn"><b>تنبيه:</b> معلومات إرشادية عامة وليست وصفة طبية. اقرأ نشرة العبوة، واستشر الطبيب أو الصيدلي خصوصًا في الحمل والرضاعة والأطفال وأمراض الكلى والكبد، أو عند تناول أدوية أخرى.</div>';
  $("#dlg").innerHTML=h;$("#ov").classList.add("on");document.body.style.overflow="hidden";$("#cl").focus();
 }
+var TG=(function(v){v=String(v||"").trim();if(/^\+?\d{8,15}$/.test(v))return "+"+v.replace(/\D/g,"");return v.replace(/^@/,"").replace(/[^A-Za-z0-9_]/g,"")})(window.SHERBINI_TELEGRAM);
+function tgLink(){return TG?'<a class="tgb" href="https://t.me/'+TG+'" target="_blank" rel="noopener">اسأل الصيدلي على تيليجرام</a>':""}
 function kv(a,b){return b?'<div class="kv"><span>'+a+'</span><b>'+esc(b)+'</b></div>':""}
 function close(){$("#ov").classList.remove("on");document.body.style.overflow=""}
 var tm;$("#q").addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(function(){run(true)},120)});
@@ -129,6 +131,7 @@ function checkUpdate(){
    var b=document.createElement("div");b.className="warn";b.innerHTML="تم تنزيل تحديث للبيانات. <a href=\"#\" id=\"rl\">اضغط هنا لتطبيقه الآن</a>";
    var m=document.querySelector("main");m.insertBefore(b,m.firstChild.nextSibling);document.getElementById("rl").onclick=function(e){e.preventDefault();location.reload()}})
  }).catch(function(){})}
-loadAll().then(function(a){DATA=a[0];KB=a[1];build();$("#sd").textContent=VER.date||"2026-12-15";window.__ready=true;setTimeout(checkUpdate,1500)}).catch(function(){$("#out").innerHTML='<div class="empty">تعذّر تحميل البيانات. أعد تحميل الصفحة.</div>'});
+if(TG){var tn=document.querySelector("nav.t");if(tn)tn.insertAdjacentHTML("afterbegin",'<a href="https://t.me/'+TG+'" target="_blank" rel="noopener">تيليجرام</a>')}
+loadAll().then(function(a){DATA=a[0];KB=a[1];build();try{var _q=new URLSearchParams(location.search).get("q");if(_q){$("#q").value=_q;run(true)}}catch(x){}$("#sd").textContent=VER.date||"2026-12-15";window.__ready=true;setTimeout(checkUpdate,1500)}).catch(function(){$("#out").innerHTML='<div class="empty">تعذّر تحميل البيانات. أعد تحميل الصفحة.</div>'});
 })();
 if(!window.Capacitor&&"serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(function(){})}
