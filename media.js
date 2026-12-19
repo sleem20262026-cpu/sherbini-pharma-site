@@ -167,6 +167,9 @@ function photos(m){
 function html(m){
  var g=groupOf(m.form,m.name,m.cls),x=G[g],v=EMBED[g],h;
  if(g==="insulin"&&!/pen|solostar/i.test(m.name+" "+m.form))v=null;
+ /* فيديو الوزارة عن البخاخ الإسعافي، فلا يظهر مع البخاخات الوقائية حتى لا يُفهم أنها للنوبات */
+ var rescue=/salbutamol|albuterol|terbutaline/i.test(m.ing||"")&&!/,|\+/.test(m.ing||"");
+ if(g==="mdi"&&!rescue)v=null;
  h='<section class="shm" aria-label="صور وفيديوهات">'+photos(m)+'<figure>'+svg(A[x[1]]())+'<figcaption><h4>'+x[0]+'</h4><ol>'+x[2].map(function(t){return "<li>"+t+"</li>"}).join("")+'</ol></figcaption></figure>';
  h+='<div class="shv"><h4>فيديوهات شرح</h4>';
  if(v)h+='<button type="button" class="shp" data-yt="'+v[0]+'" data-t="'+esc(v[1])+'"><span class="shi" aria-hidden="true"></span><span><b>'+v[1]+'</b><small>'+v[2]+' · يعمل عبر يوتيوب</small></span></button>';
