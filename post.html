@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>صانع البوستات | الشربيني فارما</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+main.wrap{display:grid;gap:22px;padding-top:20px;padding-bottom:48px}
+@media(min-width:860px){main.wrap{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.view{position:sticky;top:16px}}
+.bar{background:#0a4f7a;color:#fff;padding:14px 0}.bar .wrap{display:flex;align-items:center;gap:12px}.bar img{border-radius:11px;background:#fff}.bar a{color:#fff;margin-inline-start:auto}
+h1{font-size:1.25rem;margin:0}h2{font-size:1.05rem;margin:0 0 10px;color:var(--pri)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1 1 110px}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:#0a4f7a;color:#fff;border-color:#0a4f7a}
+button.go{background:#0f7a43;color:#fff;border-color:#0f7a43}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{resize:vertical}canvas{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.msg{min-height:1.7em;margin:8px 0 0;color:var(--mut);font-size:.92rem}.alert{background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:.92rem}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><img src="logo.webp" width="40" height="40" alt=""><h1>صانع البوستات</h1><a href="./">الموقع</a></div></header>
+<main class="wrap">
+<div>
+ <section class="box"><h2>1. اختر الموضوع</h2>
+  <div class="seg" id="modes"><button data-m="idea">أفكار جاهزة</button><button data-m="use">طريقة استخدام</button><button data-m="ing">مادة فعالة</button></div>
+  <label for="pick" id="pickL"></label>
+  <input id="pick" list="ings" hidden autocomplete="off" placeholder="مثال: باراسيتامول">
+  <datalist id="ings"></datalist>
+  <select id="sel"></select>
+  <button id="next" type="button" style="margin-top:10px;width:100%">موضوع عشوائي</button>
+  <div class="alert" id="rx" hidden></div>
+ </section>
+ <section class="box"><h2>2. عدّل النص</h2>
+  <label for="t">العنوان</label><textarea id="t" rows="2"></textarea>
+  <label for="b">النقاط (كل سطر نقطة)</label><textarea id="b" rows="7"></textarea>
+ </section>
+ <section class="box"><h2>3. كلام البوست</h2>
+  <textarea id="cap" rows="9" aria-label="كلام البوست"></textarea>
+  <button id="copy" type="button" style="margin-top:10px;width:100%">نسخ كلام البوست</button>
+ </section>
+</div>
+<div class="view">
+ <section class="box">
+  <div class="seg" id="sizes"><button data-s="1920">تيك توك وستوري</button><button data-s="1350">بوست طولي</button><button data-s="1080">مربع</button></div>
+  <div class="seg" id="themes" style="margin:8px 0 12px"><button data-c="blue">أزرق</button><button data-c="teal">أخضر</button><button data-c="light">فاتح</button></div>
+  <canvas id="c" width="1080" height="1920" role="img" aria-label="معاينة صورة البوست"></canvas>
+  <div class="seg" style="margin-top:12px"><button class="go" id="dl" type="button">تنزيل الصورة</button><button id="sh" type="button" hidden>مشاركة</button></div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+ </section>
+</div>
+</main>
+<script src="media.js"></script>
+<script src="post.js"></script>
+</body>
+</html>

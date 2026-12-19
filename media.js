@@ -222,7 +222,7 @@ document.addEventListener("click",function(e){
  d.appendChild(f);b.replaceWith(d);
 });
 
-window.SHERBINI_MEDIA={html:html,group:groupOf};
+window.SHERBINI_MEDIA={html:html,group:groupOf,guides:function(){return Object.keys(G).filter(function(k){return k!=="pro"&&k!=="generic"}).map(function(k){return{id:k,title:G[k][0],steps:G[k][2],svg:svg(A[G[k][1]]()).replace(/<circle[^>]*fill="#d(?:4ebf3|6f0ea)"\/>/g,"").replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" ')}})}};
 
 /* صفحات الأدوية الثابتة داخل مجلد drugs */
 function mount(){
