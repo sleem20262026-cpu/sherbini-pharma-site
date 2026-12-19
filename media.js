@@ -164,6 +164,14 @@ function photos(m){
  return '<div class="shph" data-r="'+esc(m.reg||"")+'" data-n="'+esc(m.name||"")+'"><h4>صور العبوة</h4>'+(g?'<h5>صور حسب جوجل</h5>':'')+g+'<a class="shl yt" href="'+esc(u)+'" target="_blank" rel="noopener">'+(g?'المزيد من الصور في جوجل':'صور الدواء حسب جوجل')+'</a><p>الصور حسب نتائج جوجل ومن مواقع مختلفة، ولم يراجعها الموقع. قد تكون لتركيز أو شركة أو بلد آخر، فلا تعتمد عليها للتعرّف على دواء.</p></div>';
 }
 
+/* ===== 6) المشاركة ===== */
+var SITE="https://sleem20262026-cpu.github.io/sherbini-pharma-site/";
+function share(m){
+ var c=document.querySelector('link[rel="canonical"]'),url=document.getElementById("shm-root")&&c?c.href:SITE+"?q="+encodeURIComponent(m.reg||m.name||"");
+ var t="معلومات عن "+(m.ar||m.name||"الدواء")+" من الشربيني فارما";
+ return '<div class="shs"><h4>شارك صفحة الدواء</h4><div><a class="wa" href="https://wa.me/?text='+encodeURIComponent(t+"\n"+url)+'" target="_blank" rel="noopener">واتساب</a><a class="tg" href="https://t.me/share/url?url='+encodeURIComponent(url)+"&text="+encodeURIComponent(t)+'" target="_blank" rel="noopener">تيليجرام</a><button type="button" class="shc" data-u="'+esc(url)+'">نسخ الرابط</button></div></div>';
+}
+
 function html(m){
  var g=groupOf(m.form,m.name,m.cls),x=G[g],v=EMBED[g],h;
  if(g==="insulin"&&!/pen|solostar/i.test(m.name+" "+m.form))v=null;
@@ -175,7 +183,7 @@ function html(m){
  if(v)h+='<button type="button" class="shp" data-yt="'+v[0]+'" data-t="'+esc(v[1])+'"><span class="shi" aria-hidden="true"></span><span><b>'+v[1]+'</b><small>'+v[2]+' · يعمل عبر يوتيوب</small></span></button>';
  (LINKS[g]||[]).forEach(function(l){h+='<a class="shl" href="'+l[0]+'" target="_blank" rel="noopener">'+l[1]+'</a>'});
  h+='<a class="shl yt" href="'+esc(searchUrl(m,g))+'" target="_blank" rel="noopener">ابحث عن فيديوهات هذا الدواء على يوتيوب</a>';
- h+='<p>نتائج بحث يوتيوب من مصادر مختلفة لم يراجعها الموقع، وقد تكون غير دقيقة. لا تغيّر علاجك بناءً عليها. الإرشادات أعلاه عامة، والمرجع نشرة العبوة والصيدلي.</p></div></section>';
+ h+='<p>نتائج بحث يوتيوب من مصادر مختلفة لم يراجعها الموقع، وقد تكون غير دقيقة. لا تغيّر علاجك بناءً عليها. الإرشادات أعلاه عامة، والمرجع نشرة العبوة والصيدلي.</p></div>'+share(m)+'</section>';
  return h;
 }
 
@@ -188,6 +196,7 @@ var css='.shm{margin:16px 0;border:1px solid var(--line,#dbe6ee);border-radius:1
 '.shgo{min-height:60px;max-height:420px;overflow:auto;background:#fff;color:#333;border-radius:12px;margin:0 0 8px}.shm h5{margin:0 0 6px;font-size:.95rem}'+
 '.shgo .gsc-results-wrapper-overlay{position:static!important;inset:auto!important;width:auto!important;height:auto!important;margin:0!important;padding:8px!important;box-shadow:none!important;overflow:visible!important;opacity:1!important}'+
 '.gsc-modal-background-image{display:none!important}.gsc-overflow-hidden{overflow:visible!important}.shgo .gsc-results-close-btn{display:none!important}'+
+'.shs{border-top:1px solid var(--line,#dbe6ee);padding:14px 16px}.shs div{display:flex;gap:8px;flex-wrap:wrap}.shs a,.shs button{flex:1 1 90px;text-align:center;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;color:#fff;text-decoration:none;cursor:pointer}.shs .wa{background:#0f7a43}.shs .tg{background:#1478ab}.shs .shc{background:#0a4f7a}'+
 '.shv{border-top:1px solid var(--line,#dbe6ee)}.shp{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:14px;background:#0a4f7a;color:#fff;font:inherit;text-align:start;padding:16px;cursor:pointer;margin-bottom:10px}'+
 '.shp:hover{background:#0b6fa8}.shp small{display:block;opacity:.9}.shi{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;position:relative}'+
 '.shi:after{content:"";position:absolute;left:18px;top:13px;border-style:solid;border-width:10px 0 10px 15px;border-color:transparent transparent transparent #0a4f7a}'+
@@ -197,6 +206,11 @@ var css='.shm{margin:16px 0;border:1px solid var(--line,#dbe6ee);border-radius:1
 '@media(min-width:640px){.shm figure{display:grid;grid-template-columns:2fr 3fr;align-items:stretch}.shm figure svg{height:100%;max-height:none;object-fit:cover}}';
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest(".shc");if(!b)return;
+ var u=b.getAttribute("data-u"),ok=function(){b.textContent="تم النسخ";setTimeout(function(){b.textContent="نسخ الرابط"},2000)},no=function(){window.prompt("انسخ الرابط:",u)};
+ if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,no);else no();
+});
 /* الفيديو لا يُحمَّل من يوتيوب إلا بعد ضغط الزائر */
 document.addEventListener("click",function(e){
  var b=e.target.closest&&e.target.closest(".shp");if(!b)return;

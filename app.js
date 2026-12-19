@@ -95,7 +95,7 @@ function detail(i){
    if(w)h+='<div class="row"><b>تنبيهات:</b> '+esc(w)+'</div>';
    h+='</div>'});
  }else h+='<div class="card"><div class="row">ملخص الاستخدام لهذه المادة لم يُضف بعد. راجع نشرة العبوة أو اسأل الصيدلي.</div></div>';
- if(window.SHERBINI_MEDIA)h+=SHERBINI_MEDIA.html({reg:r[7],form:r[5],name:r[1],ing:r[3],cls:r[9].map(function(k){return KB.ing[k].k}),ings:r[9].map(function(k){return KB.ing[k].ar||k})});
+ if(window.SHERBINI_MEDIA)h+=SHERBINI_MEDIA.html({ar:r[2],reg:r[7],form:r[5],name:r[1],ing:r[3],cls:r[9].map(function(k){return KB.ing[k].k}),ings:r[9].map(function(k){return KB.ing[k].ar||k})});
  h+=tgLink();h+='<div class="warn"><b>تنبيه:</b> معلومات إرشادية عامة وليست وصفة طبية. اقرأ نشرة العبوة، واستشر الطبيب أو الصيدلي خصوصًا في الحمل والرضاعة والأطفال وأمراض الكلى والكبد، أو عند تناول أدوية أخرى.</div>';
  $("#dlg").innerHTML=h;$("#ov").classList.add("on");document.body.style.overflow="hidden";$("#cl").focus();
 }
@@ -133,6 +133,6 @@ function checkUpdate(){
    var m=document.querySelector("main");m.insertBefore(b,m.firstChild.nextSibling);document.getElementById("rl").onclick=function(e){e.preventDefault();location.reload()}})
  }).catch(function(){})}
 if(TG){var tn=document.querySelector("nav.t");if(tn)tn.insertAdjacentHTML("afterbegin",'<a href="https://t.me/'+TG+'" target="_blank" rel="noopener">تيليجرام</a>')}
-loadAll().then(function(a){DATA=a[0];KB=a[1];build();try{var _q=new URLSearchParams(location.search).get("q");if(_q){$("#q").value=_q;run(true)}}catch(x){}$("#sd").textContent=VER.date||"2026-12-15";window.__ready=true;setTimeout(checkUpdate,1500)}).catch(function(){$("#out").innerHTML='<div class="empty">تعذّر تحميل البيانات. أعد تحميل الصفحة.</div>'});
+loadAll().then(function(a){DATA=a[0];KB=a[1];build();try{var _q=new URLSearchParams(location.search).get("q");if(_q){$("#q").value=_q;run(true);if(res.length===1&&String(DATA[res[0]][7])===_q)detail(res[0])}}catch(x){}$("#sd").textContent=VER.date||"2026-12-15";window.__ready=true;setTimeout(checkUpdate,1500)}).catch(function(){$("#out").innerHTML='<div class="empty">تعذّر تحميل البيانات. أعد تحميل الصفحة.</div>'});
 })();
 if(!window.Capacitor&&"serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(function(){})}
