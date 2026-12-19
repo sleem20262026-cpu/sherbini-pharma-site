@@ -95,13 +95,14 @@ function detail(i){
    if(w)h+='<div class="row"><b>تنبيهات:</b> '+esc(w)+'</div>';
    h+='</div>'});
  }else h+='<div class="card"><div class="row">ملخص الاستخدام لهذه المادة لم يُضف بعد. راجع نشرة العبوة أو اسأل الصيدلي.</div></div>';
+ if(window.SHERBINI_MEDIA)h+=SHERBINI_MEDIA.html({reg:r[7],form:r[5],name:r[1],ing:r[3],cls:r[9].map(function(k){return KB.ing[k].k}),ings:r[9].map(function(k){return KB.ing[k].ar||k})});
  h+=tgLink();h+='<div class="warn"><b>تنبيه:</b> معلومات إرشادية عامة وليست وصفة طبية. اقرأ نشرة العبوة، واستشر الطبيب أو الصيدلي خصوصًا في الحمل والرضاعة والأطفال وأمراض الكلى والكبد، أو عند تناول أدوية أخرى.</div>';
  $("#dlg").innerHTML=h;$("#ov").classList.add("on");document.body.style.overflow="hidden";$("#cl").focus();
 }
 var TG=(function(v){v=String(v||"").trim();if(/^\+?\d{8,15}$/.test(v))return "+"+v.replace(/\D/g,"");return v.replace(/^@/,"").replace(/[^A-Za-z0-9_]/g,"")})(window.SHERBINI_TELEGRAM);
 function tgLink(){return TG?'<a class="tgb" href="https://t.me/'+TG+'" target="_blank" rel="noopener">اسأل الصيدلي على تيليجرام</a>':""}
 function kv(a,b){return b?'<div class="kv"><span>'+a+'</span><b>'+esc(b)+'</b></div>':""}
-function close(){$("#ov").classList.remove("on");document.body.style.overflow=""}
+function close(){$("#ov").classList.remove("on");$("#dlg").innerHTML="";document.body.style.overflow=""}
 var tm;$("#q").addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(function(){run(true)},120)});
 $("#clr").onclick=function(){$("#q").value="";run(true);$("#q").focus()};
 $("#fForm").onchange=$("#fCls").onchange=function(){run(true)};
